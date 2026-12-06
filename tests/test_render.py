@@ -30,5 +30,43 @@ class ToHtml(unittest.TestCase):
         self.assertEqual(self.html.count('<article class="role">'), 3)
 
 
+class PageReport(unittest.TestCase):
+    def _blank_pdf(self, pages):
+        import tempfile
+        from pypdf import PdfWriter
+        writer = PdfWriter()
+        for _ in range(pages):
+            writer.add_blank_page(width=595, height=842)
+        path = pathlib.Path(tempfile.mkdtemp()) / 'blank.pdf'
+        with open(path, 'wb') as f:
+            writer.write(f)
+        return path
+
+    def test_counts_pages(self):
+        try:
+            import pypdf  # noqa: F401
+        except ImportError:
+            self.skipTest('pypdf not installed')
+        self.assertEqual(render.page_report(self._blank_pdf(3))[0], 3)
+
+    def test_counts_pages_without_pypdf(self):
+        try:
+            path = self._blank_pdf(3)
+        except ImportError:
+            self.skipTest('pypdf not installed')
+        saved = sys.modules.get('pypdf')
+        sys.modules['pypdf'] = None  # makes "from pypdf import ..." raise ImportError
+        try:
+            self.assertEqual(render.page_report(path), (3, None))
+        finally:
+            if saved is None:
+                del sys.modules['pypdf']
+            else:
+                sys.modules['pypdf'] = saved
+
+    def test_default_limit_is_two(self):
+        self.assertEqual(render.MAX_PAGES, 2)
+
+
 if __name__ == '__main__':
     unittest.main()

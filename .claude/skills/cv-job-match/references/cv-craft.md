@@ -64,6 +64,18 @@ The structure for a 10+ year candidate:
 
 Length: two pages at most. One page is not required at ten or more years. Never cut substance just to fit one page; every line has to earn its place, but two full pages is normal.
 
+**Two-page limit.** The master CV is the reference for every tailored CV (content, design, links, key numbers), and a full master already fills two pages. A tailored CV is never longer than two pages.
+- Tailor by swapping, not adding: every line added or lengthened replaces or shortens one that matters less for this role.
+- `cv/render.py` checks the length on every render: over two pages it exits with code 2 and prints how full the last page is. Never send, upload or share the PDF from a failed render.
+- Cut words, not the design: never shrink fonts, spacing or margins in `template.css` to make a CV fit, and don't raise `CV_MAX_PAGES` unless the user asks.
+- What to cut, in this order (the top third stays intact: headline, summary, key numbers, the first role's top bullets):
+  1. Skills groups and tools the posting doesn't ask about.
+  2. The oldest roles: shorten the bullet or keep the heading only. Never drop a role; that leaves a gap in the dates.
+  3. The bullets in recent roles that matter least for this role.
+  4. Projects: shorten each entry to one line, keeping the links.
+  5. Long bullets: shorten them to one line where the meaning survives.
+- After a render that passes, check that no heading sits alone at the bottom of page 1.
+
 ## 3. Bullets
 
 **Altitude first.** A senior CV states what changed, for whom, and how much, in one line. It doesn't explain how. Leave the mechanism (models, step counts, edge cases, which field got translated) for the interview. A bullet that states a result invites the question; a bullet that explains the solution kills the curiosity and reads robotic. Cut minor details even when they're true: every bullet should be something worth being proud of across the whole role.
@@ -123,7 +135,7 @@ Call out each one you find:
 
 Common applicant tracking systems: Greenhouse, Lever, Workday, Ashby and Comeet.
 - Single column. Standard headings (Summary, Experience, Skills, Education). Real text, not an image. No tables, text boxes, headers or footers holding key information.
-- **The template** (`cv/template.css`): navy header band, Red Hat Display / Red Hat Text, accent marks, stat tiles. All of it is ordinary text in one column, and the PDF extracts in reading order (check with pypdf). Rendering needs network access for the Google Fonts; `cv/render.py` finds Chrome or Edge on macOS, Windows or Linux (override with `CV_CHROME`). After rendering, check the page count and that no heading is stranded at a page bottom.
+- **The template** (`cv/template.css`): navy header band, Red Hat Display / Red Hat Text, accent marks, stat tiles. All of it is ordinary text in one column, and the PDF extracts in reading order (check with pypdf). Rendering needs network access for the Google Fonts; `cv/render.py` finds Chrome or Edge on macOS, Windows or Linux (override with `CV_CHROME`). After rendering, `render.py` checks the page count itself (see section 2, two-page limit); also check that no heading is stranded at a page bottom.
 - Consistent dates, e.g. "Jan 2022 – Present".
 - Put keywords in context: a tool named inside a bullet counts more with humans than one that appears only in the skills list. Use the posting's exact spelling where it's true.
 - File name `Firstname-Lastname-CV.pdf`. Keep a .docx version for portals that parse it better.

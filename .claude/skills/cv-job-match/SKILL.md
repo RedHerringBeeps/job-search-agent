@@ -107,7 +107,7 @@ A worked example: `examples/review/`.
 
 In chat, give only the verdict, the top three fixes and the file path. The user prefers short answers and will open the report for detail.
 
-If the user then asks for the tailored CV itself, build it from the master CV plus the rewrites they approved. First get answers to the open questions that affect the header, the summary or the first role. A polished CV with `[X]` in its top third is worse than the original.
+If the user then asks for the tailored CV itself, build it from the master CV plus the rewrites they approved. First get answers to the open questions that affect the header, the summary or the first role. A polished CV with `[X]` in its top third is worse than the original. Render it with `cv/render.py`. The render must pass the two-page check (exit code 0); if it says TOO LONG, cut by the order in cv-craft section 2 (two-page limit) and render again. Never pass on a PDF from a failed render.
 
 Use this structure:
 

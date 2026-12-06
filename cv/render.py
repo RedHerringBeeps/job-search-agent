@@ -3,6 +3,9 @@
     python3 cv/render.py cv/tailored/<folder>/cv.md "Firstname-Lastname-CV"
 
 Writes <name>.html and <name>.pdf next to the Markdown, styled by template.css.
+Then checks the length: a CV over MAX_PAGES (two) exits with code 2 and says how far over it is,
+so a tailored CV can't come out longer than the master. It also reports how full the last page is.
+Set CV_MAX_PAGES to change the limit.
 Handles only the subset master-cv.md uses: #/##/### headings, a bold headline,
 a contact line, an italic role subtitle, "- " bullets, **bold** and *italic*,
 and a key-numbers line: "> **140+** live workflows · **7** departments · …"
@@ -17,6 +20,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+MAX_PAGES = int(os.environ.get("CV_MAX_PAGES", "2"))
 MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
@@ -125,6 +129,27 @@ def to_html(md):
     return "\n".join(out)
 
 
+def page_report(pdf):
+    """Return (pages, how full the last page is in percent, or None without pypdf)."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        data = Path(pdf).read_bytes()
+        return len(re.findall(rb"/Type\s*/Page(?![s\w])", data)), None
+    reader = PdfReader(str(pdf))
+    last = reader.pages[-1]
+    ys = []
+
+    def visit(text, cm, tm, *_):
+        if text.strip():
+            ys.append(tm[4] * cm[1] + tm[5] * cm[3] + cm[5])
+
+    last.extract_text(visitor_text=visit)
+    height = float(last.mediabox.height)
+    fill = round(100 * (height - min(ys)) / height) if ys else 0
+    return len(reader.pages), fill
+
+
 def main():
     src = Path(sys.argv[1]).resolve()
     name = sys.argv[2] if len(sys.argv) > 2 else "cv"
@@ -146,6 +171,14 @@ def main():
         check=True, capture_output=True,
     )
     print(out_pdf)
+    pages, fill = page_report(out_pdf)
+    fill_note = f", last page about {fill}% full" if fill is not None else ""
+    if pages > MAX_PAGES:
+        print(f"TOO LONG: {pages} pages (limit {MAX_PAGES}){fill_note}. Cut lines that matter "
+              "least for this role (cv-craft section 2, 'Two-page limit') and render again.",
+              file=sys.stderr)
+        sys.exit(2)
+    print(f"{pages} page(s), within the {MAX_PAGES}-page limit{fill_note}.")
 
 
 if __name__ == "__main__":

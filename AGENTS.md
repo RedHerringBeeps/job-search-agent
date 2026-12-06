@@ -17,6 +17,8 @@ Full design: `README.md` and `docs/stages.md`. "The user" means the job seeker w
    Sheet's `Skipped` tab), so bad filtering can be audited.
 6. Changes to fit rules and searches (`config/fit-rules.md`, `config/searches.md`) are proposed
    to the user, never applied silently. The user's verdict always wins over the agent's.
+7. Tailored CVs start from the master and never exceed two pages: `cv/render.py` must pass its
+   page check. Cut lines, never the fonts or margins (cv-craft section 2).
 
 ## Pipeline (one scheduled job per model tier)
 Stages hand off through `data/queue/<YYYY-MM-DD>/`:
