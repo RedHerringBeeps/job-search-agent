@@ -1,0 +1,12 @@
+# Companies whose public careers pages are checked daily. Copy to config/watchlist.yaml.
+# Public pages and public ATS feeds only: no logins, no LinkedIn.
+# Detect the ATS once at setup and store the feed URL, so daily checks are one request.
+companies:
+  - name: Tailwind Traders          # fictional
+    careers_url: "https://careers.example.com/tailwind-traders"
+    ats: greenhouse                 # greenhouse | lever | comeet | ashby | html
+    feed: "https://boards.example.com/tailwind-traders/jobs.json"
+  - name: Proseware                 # fictional
+    careers_url: "https://careers.example.com/proseware"
+    ats: html
+    feed: ""

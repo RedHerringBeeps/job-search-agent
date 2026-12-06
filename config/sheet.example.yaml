@@ -1,0 +1,44 @@
+# Example tracker layout. Copy to config/sheet.yaml (git-ignored) and put your own
+# spreadsheet id there. Rows are built by code from these column names, never by position.
+spreadsheet_id: "YOUR_SPREADSHEET_ID"
+tabs:
+  jobs: Jobs
+  skipped: Skipped
+columns:
+  jobs:
+    - Date found
+    - Source
+    - Company
+    - Title
+    - Location
+    - Work mode
+    - Job link
+    - Date posted
+    - Bucket
+    - Why
+    - Internal/Customer-facing
+    - Manager role?
+    - Gaps
+    - Learning list
+    - Tailored CV link
+    - How to apply
+    - Apply link
+    - Company summary
+    - Stage/size
+    - Deep-dive
+    - Red flags
+    - Status
+    - Applied date
+    - Next follow-up
+    - Interview stage
+    - Debrief link
+    - Notes
+  skipped:
+    - Date found
+    - Source
+    - Company
+    - Title
+    - Job link
+    - Reason skipped
+    - Rule that fired
+status_values: [New, Applied, Interviewing, Offer, Rejected, Passed]
