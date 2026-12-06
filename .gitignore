@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets never belong here
+.env
+.env.*
+*credentials*.json
+client_secret*.json
+*token*.json
+
+# Local-only files, including the private banned-terms list
+*.local.*
+
+# Your own job search stays on your machine. Copy the *.example files to the
+# names below; those copies, and everything the agent writes, are ignored.
+config/fit-rules.md
+config/searches.md
+config/sheet.yaml
+config/watchlist.yaml
+.claude/skills/cv-job-match/references/candidate-facts.md
+cv/master-cv*.md
+cv/tailored/
+cv/reviews/
+cv/*.html
+cv/*.pdf
+data/*
+!data/queue/
+data/queue/*
+!data/queue/.gitkeep
+interviews/
+logs/
+reference/
+
+# Claude Code: share skills, keep machine-local settings out
+.claude/*
+!.claude/skills/
+examples/**/*.html

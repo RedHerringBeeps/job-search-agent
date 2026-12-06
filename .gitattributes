@@ -1,0 +1,5 @@
+# Same line endings on macOS, Windows and CI
+* text=auto eol=lf
+*.py   text eol=lf diff=python
+*.md   text eol=lf diff=markdown
+*.pdf  binary
