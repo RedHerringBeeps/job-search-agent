@@ -12,7 +12,7 @@ The standards a CV is reviewed against. These rules are for experienced candidat
 5. Red flags
 6. ATS and format
 7. Degree and education gaps
-8. Market notes (Israel example)
+8. Local market notes (example)
 9. The LinkedIn profile
 
 ---
@@ -136,14 +136,14 @@ When a posting lists a degree and the candidate has none:
 - Treat the degree as a recruiter-screen risk, not an automatic disqualifier. Experienced candidates are often considered without one, but it isn't guaranteed. A referral or a direct note to the hiring manager reduces the risk most.
 - Prepare a one-sentence answer for the screen that points to evidence, not an apology.
 
-## 8. Market notes (Israel example)
+## 8. Local market notes (example)
 
 Adapt this section to the candidate's market.
 - Write the CV in English unless the posting says otherwise. No photo, ID number, age or marital status.
-- One line of military service is normal and often valued; units and technical roles carry weight. Keep it, short.
-- List Hebrew, English and any other languages with their level. Multilingual candidates stand out at international companies.
+- Where national or military service is common, one short line for it is normal; technical roles in it carry weight.
+- List every language with its level. Multilingual candidates stand out at international companies.
 - Referrals carry real weight. Suggest looking for one when the fit is strong and there's a screen risk.
-- Hybrid is the norm. Check the location and commute against the candidate's preferences in the facts file.
+- Check the work model (hybrid, on-site, remote), the location and the commute against the candidate's preferences in the facts file.
 
 ## 9. The LinkedIn profile
 

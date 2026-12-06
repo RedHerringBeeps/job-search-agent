@@ -66,15 +66,15 @@ Within a family, patterns transfer and syntax doesn't. Hiring managers usually a
 | Google ecosystem | Apps Script, Gemini API, Firebase, Workspace APIs; GCP proper: Cloud Run / Functions, Pub/Sub, BigQuery, Vertex AI, Secret Manager | Apps Script projects sit on Google Cloud projects | Don't call Apps Script work "Google Cloud platform engineering". Say "Google Apps Script and Gemini API". |
 
 **Honest phrasings:**
-- Evaluated: "Ran POCs of n8n, Make and Workato against Zapier; selected Zapier on cost and fit." This puts the keyword in front of the ATS truthfully *and* shows platform judgment, which many postings ask for in their responsibilities.
-- Skills section: keep a separate line, `Evaluated (POC): n8n, Make, Workato`. Never mix evaluated tools into the hands-on list.
-- Adjacent in a summary: "iPaaS automation (Zapier, Torq; n8n / Make / Workato evaluated)". Don't write "n8n-equivalent".
+- Evaluated: "Ran POCs of <tools> against <current platform>; kept <choice> on cost and fit." This puts the keyword in front of the ATS truthfully *and* shows platform judgment, which many postings ask for in their responsibilities.
+- Skills section: keep a separate line, `Evaluated (POC): <tools>`. Never mix evaluated tools into the hands-on list.
+- Adjacent in a summary: "iPaaS automation (<hands-on platforms>; <evaluated platforms> evaluated)". Don't write "<tool>-equivalent".
 
 ## 5. Interview probes by archetype
 
 Use these to fill the "Interview risks" section.
 
-- **A / B:** Walk through one automation end to end. What broke in production and how did you find out? How did you measure the hours saved? How did you choose what to automate first? How do you stop no-code sprawl? Why Zapier over n8n?
+- **A / B:** Walk through one automation end to end. What broke in production and how did you find out? How did you measure the hours saved? How did you choose what to automate first? How do you stop no-code sprawl? Why your platform over the one the posting names?
 - **C:** Design an agent for X. How do you evaluate it? How do you defend against prompt injection through tool output? When would you *not* use an agent? Live coding: parse an API response, call an LLM with structured output.
 - **D:** Which revenue metric did your automation move? Explain lead routing logic.
 - **E:** How do you handle false positives? How do you scope service-account permissions?
